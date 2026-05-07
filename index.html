@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Belajar Bersama!</title>
+    <style>
+        /* CSS Dasar */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #121212; /* Warna Hitam Dominan */
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .sticker {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        #btnYa {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        #btnYa:hover {
+            background-color: #45a049;
+            transform: scale(1.1);
+        }
+
+        #btnTidak {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+        }
+
+        /* Pesan Sukses */
+        #pesan {
+            display: none;
+            margin-top: 20px;
+            line-height: 1.6;
+            color: #ffeb3b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <!-- Stiker Pendukung (Emoji) -->
+        <div class="sticker" id="emoji">📚</div>
+        
+        <h1 id="judul">Masa depan cerah dimulai dari meja belajar. Mau belajar sekarang?</h1>
+
+        <div class="btn-group" id="btnWrapper">
+            <button id="btnYa" onclick="tampilkanPesan()">Iya</button>
+            <button id="btnTidak" onmouseover="pindahTombol()">Tidak</button>
+        </div>
+
+        <div id="pesan">
+            <p>Pilihan yang luar biasa! ✨</p>
+            <p>Setiap menit yang kamu gunakan untuk belajar adalah investasi terbaik untuk dirimu sendiri. Mari buat perubahan hari ini!</p>
+        </div>
+    </div>
+
+    <script>
+        function pindahTombol() {
+            const btnTidak = document.getElementById('btnTidak');
+            
+            // Menghitung batas area container agar tombol tidak keluar layar
+            const padding = 20;
+            const maxX = window.innerWidth - btnTidak.offsetWidth - padding;
+            const maxY = window.innerHeight - btnTidak.offsetHeight - padding;
+
+            // Koordinat acak
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            // Mengubah posisi tombol menjadi fixed agar bebas bergerak di layar
+            btnTidak.style.position = 'fixed';
+            btnTidak.style.left = randomX + 'px';
+            btnTidak.style.top = randomY + 'px';
+        }
+
+        function tampilkanPesan() {
+            // Sembunyikan elemen yang tidak perlu
+            document.getElementById('btnWrapper').style.display = 'none';
+            document.getElementById('judul').innerText = "Keputusan Jenius!";
+            
+            // Ubah stiker
+            document.getElementById('emoji').innerText = "🚀";
+            
+            // Tampilkan pesan positif
+            const pesan = document.getElementById('pesan');
+            pesan.style.display = 'block';
+            
+            // Efek background sedikit lebih terang saat setuju
+            document.body.style.backgroundColor = '#1a1a2e';
+        }
+    </script>
+</body>
+</html>
